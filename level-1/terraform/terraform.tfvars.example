@@ -1,0 +1,29 @@
+# ============================================================
+# terraform.tfvars.example
+# このファイルをコピーして terraform.tfvars を作成してください:
+#   cp terraform.tfvars.example terraform.tfvars
+# ============================================================
+
+# AWS リージョン (東京リージョンを推奨)
+aws_region = "ap-northeast-1"
+
+# EKS クラスター名 (全リソースの命名プレフィックスになります)
+cluster_name = "k8s-hands-on"
+
+# 環境名 (タグに使用)
+environment = "dev"
+
+# Kubernetes バージョン
+kubernetes_version = "1.35"
+
+# ワーカーノードの設定 (コスト最小化)
+node_instance_type = "t3.small"
+node_desired_size  = 1
+node_min_size      = 1
+node_max_size      = 2
+
+# Terraform State 管理 (事前にAWS CLIで作成が必要)
+# バケット名はグローバルユニークである必要があります
+# 例: k8s-hands-on-tfstate-123456789012 (末尾はAWSアカウントID)
+terraform_state_bucket = "k8s-hands-on-tfstate-<YOUR_AWS_ACCOUNT_ID>"
+terraform_lock_table   = "k8s-hands-on-tflock"

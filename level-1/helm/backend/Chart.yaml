@@ -1,0 +1,6 @@
+apiVersion: v2
+name: backend
+description: Flask backend API for K8s hands-on guide
+type: application
+version: 0.1.0
+appVersion: "latest"

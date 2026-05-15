@@ -1,0 +1,56 @@
+replicaCount: 1
+
+image:
+  repository: ""   # ECR URL: terraform output ecr_frontend_url
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  name: frontend
+  automountServiceAccountToken: false
+
+service:
+  type: ClusterIP
+  port: 80
+
+# backend サービスへのプロキシ設定 (nginx.conf で使用)
+backendServiceName: "backend"   # helm install 時の release name に合わせる
+backendServicePort: 5000
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 5
+  periodSeconds: 30
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 3
+  periodSeconds: 10
+  failureThreshold: 3
