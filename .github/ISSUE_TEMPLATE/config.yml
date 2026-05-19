@@ -1,0 +1,14 @@
+# Issue template chooser configuration.
+# Ref: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability report / 脆弱性報告
+    url: https://github.com/HiromuSato-com/k8s-by-helm/security/advisories/new
+    about: |
+      EN: Do not file security issues here. Use Private Vulnerability Reporting.
+      JA: セキュリティ脆弱性はここで報告せず、Private Vulnerability Reporting を使用してください。
+  - name: Questions & discussion / 質問・ディスカッション
+    url: https://github.com/HiromuSato-com/k8s-by-helm/issues
+    about: |
+      EN: For general questions, please open an issue with a clear title.
+      JA: 一般的な質問は分かりやすいタイトルで Issue を作成してください。

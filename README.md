@@ -1,5 +1,9 @@
 # Kubernetes on EKS with Helm — Hands-on Guide
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Contributing](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
+
 Amazon EKS と Helm を使って Kubernetes アプリケーションを運用するハンズオンガイドです。  
 AWS のマネージドサービスを活用し、CI/CD パイプラインを含む本番相当の構成を段階的に学びます。
 
@@ -75,3 +79,18 @@ cd k8s-by-helm
 | ECR | 最初の 50GB 無料 |
 
 > ハンズオン終了後は必ず [Chapter 7 クリーンアップ](level-1/docs/07-cleanup.md) を実施してください。
+
+---
+
+## コントリビュート / Contributing
+
+Issue や PR は歓迎します。投稿前に以下をご確認ください:
+
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Issue 報告・PR 送付方法
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — 行動規範
+- [SECURITY.md](./SECURITY.md) — 脆弱性の報告（Private Vulnerability Reporting を使用）
+
+## ライセンス / License
+
+このリポジトリは [MIT License](./LICENSE) のもとで公開されています。
+

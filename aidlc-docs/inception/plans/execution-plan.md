@@ -1,115 +1,50 @@
 # Execution Plan
-# Helm + Kubernetes on AWS EKS Hands-on Guide
+# k8s-by-helm — Public Repository Settings
 
 ## Detailed Analysis Summary
 
+### Transformation Scope
+- **Transformation Type**: Configuration-only — 既存コードベースへの設定・ドキュメントファイル追加
+- **Primary Changes**: GitHub コミュニティヘルスファイル、Issue/PR テンプレート、Dependency Review ワークフロー
+- **Related Components**: `.github/` ディレクトリ（既存の `workflows/` に追加）、リポジトリルートレベルのファイル
+
 ### Change Impact Assessment
-- **User-facing changes**: Yes — 学習者向けのハンズオンガイド全体（Level 1完成）
-- **Structural changes**: N/A — Greenfield（新規作成）
-- **Data model changes**: No — チュートリアルコンテンツ中心
-- **API changes**: Yes — サンプルアプリのAPIエンドポイント設計（新規）
-- **NFR impact**: Yes — コスト最適化、セキュリティ基礎（IAM/RBAC）、再現性
+- **User-facing changes**: No — アプリケーション動作への影響なし
+- **Structural changes**: No — アーキテクチャ変更なし
+- **Data model changes**: No
+- **API changes**: No
+- **NFR impact**: Minor positive — Dependency Review により PR 時の脆弱性チェックが追加される
 
 ### Risk Assessment
-- **Risk Level**: Medium
-- **Rollback Complexity**: Easy（Greenfield、いつでも最初からやり直せる）
-- **Testing Complexity**: Moderate（EKSクラスターへの実際のデプロイ検証が必要）
+- **Risk Level**: Low
+- **Rollback Complexity**: Easy（ファイル削除またはコミットリバートで即時ロールバック可能）
+- **Testing Complexity**: Simple（ファイル存在確認・YAML lint 程度）
 
 ---
 
 ## Workflow Visualization
 
-### Mermaid Diagram
-
-```mermaid
-flowchart TD
-    Start(["User Request"])
-
-    subgraph INCEPTION["INCEPTION PHASE"]
-        WD["Workspace Detection<br/><b>COMPLETED</b>"]
-        RE["Reverse Engineering<br/><b>SKIPPED - Greenfield</b>"]
-        RA["Requirements Analysis<br/><b>COMPLETED</b>"]
-        US["User Stories<br/><b>SKIP</b>"]
-        WP["Workflow Planning<br/><b>COMPLETED</b>"]
-        AD["Application Design<br/><b>EXECUTE</b>"]
-        UG["Units Generation<br/><b>EXECUTE</b>"]
-    end
-
-    subgraph CONSTRUCTION["CONSTRUCTION PHASE - Per Unit Loop"]
-        FD["Functional Design<br/><b>EXECUTE - per unit</b>"]
-        NFRA["NFR Requirements<br/><b>EXECUTE - per unit</b>"]
-        NFRD["NFR Design<br/><b>EXECUTE - per unit</b>"]
-        ID["Infrastructure Design<br/><b>EXECUTE - per unit</b>"]
-        CG["Code Generation<br/><b>EXECUTE - always</b>"]
-        BT["Build and Test<br/><b>EXECUTE - always</b>"]
-    end
-
-    subgraph OPERATIONS["OPERATIONS PHASE"]
-        OPS["Operations<br/><b>PLACEHOLDER</b>"]
-    end
-
-    Start --> WD
-    WD --> RE
-    RE --> RA
-    RA --> US
-    US --> WP
-    WP --> AD
-    AD --> UG
-    UG --> FD
-    FD --> NFRA
-    NFRA --> NFRD
-    NFRD --> ID
-    ID --> CG
-    CG -.->|"Next Unit"| FD
-    CG --> BT
-    BT --> OPS
-    BT --> End(["Complete"])
-
-    style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style RE fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray:5 5,color:#000
-    style RA fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style US fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray:5 5,color:#000
-    style WP fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style AD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style UG fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style FD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style NFRA fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style NFRD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style ID fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray:5 5,color:#000
-    style CG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style BT fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style OPS fill:#FFF59D,stroke:#F57F17,stroke-width:2px,stroke-dasharray:5 5,color:#000
-    style Start fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
-    style End fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
-    style INCEPTION fill:#BBDEFB,stroke:#1565C0,stroke-width:3px,color:#000
-    style CONSTRUCTION fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#000
-    style OPERATIONS fill:#FFF59D,stroke:#F57F17,stroke-width:3px,color:#000
-
-    linkStyle default stroke:#333,stroke-width:2px
 ```
+🔵 INCEPTION PHASE
+  ✅ Workspace Detection     — COMPLETED
+  ⏭  Reverse Engineering    — SKIPPED (codebase known)
+  ✅ Requirements Analysis   — COMPLETED
+  ⏭  User Stories           — SKIPPED (no user personas)
+  ✅ Workflow Planning       — COMPLETED (this document)
+  ⏭  Application Design     — SKIPPED (no new components)
+  ⏭  Units Generation       — SKIPPED (single unit)
 
-### Text Alternative
+🟢 CONSTRUCTION PHASE
+  Unit: repository-settings
+  ⏭  Functional Design      — SKIPPED (no business logic)
+  ⏭  NFR Requirements       — SKIPPED (no new NFRs)
+  ⏭  NFR Design             — SKIPPED
+  ⏭  Infrastructure Design  — SKIPPED (no infra changes)
+  🔄 Code Generation        — EXECUTE (11 files)
+  🔄 Build and Test         — EXECUTE
 
-```
-INCEPTION PHASE:
-  [COMPLETED] Workspace Detection
-  [SKIPPED]   Reverse Engineering (Greenfield)
-  [COMPLETED] Requirements Analysis
-  [SKIP]      User Stories
-  [COMPLETED] Workflow Planning
-  [EXECUTE]   Application Design
-  [EXECUTE]   Units Generation
-
-CONSTRUCTION PHASE (per-unit loop):
-  [EXECUTE]   Functional Design      (applicable units)
-  [EXECUTE]   NFR Requirements       (applicable units)
-  [EXECUTE]   NFR Design             (applicable units)
-  [EXECUTE]   Infrastructure Design  (applicable units)
-  [EXECUTE]   Code Generation        (all units - ALWAYS)
-  [EXECUTE]   Build and Test         (ALWAYS)
-
-OPERATIONS PHASE:
-  [PLACEHOLDER] Operations
+🟡 OPERATIONS PHASE
+  ⏭  Operations             — PLACEHOLDER
 ```
 
 ---
@@ -117,60 +52,58 @@ OPERATIONS PHASE:
 ## Phases to Execute
 
 ### 🔵 INCEPTION PHASE
-- [x] Workspace Detection — **COMPLETED**
-- [x] Reverse Engineering — **SKIPPED** (Greenfield)
-- [x] Requirements Analysis — **COMPLETED**
-- [ ] User Stories — **SKIP**
-  - **Rationale**: チュートリアル/ドキュメント作成プロジェクト。受講者ペルソナは単一（初心者学習者）で複雑なユーザーストーリーは不要。要件ドキュメントで目的は十分明確。
-- [x] Workflow Planning — **IN PROGRESS**
-- [ ] Application Design — **EXECUTE**
-  - **Rationale**: 新規コンポーネントを複数作成（Flaskアプリ、Nginxフロントエンド、Helmチャート、Terraform構成）。コンポーネント間の依存関係と構造定義が必要。
-- [ ] Units Generation — **EXECUTE**
-  - **Rationale**: 独立した作業単位が複数存在（サンプルアプリ、Terraformインフラ、Helmチャート、CI/CD、ドキュメント）。並行・順次実装の計画が必要。
+- [x] Workspace Detection (COMPLETED)
+- [x] Reverse Engineering (SKIPPED — codebase known from previous workflow)
+- [x] Requirements Analysis (COMPLETED)
+- [x] User Stories (SKIPPED — configuration task, no user personas)
+- [x] Workflow Planning (IN PROGRESS)
+- [x] Application Design (SKIPPED — no new components or methods)
+- [x] Units Generation (SKIPPED — single unit sufficient)
 
-### 🟢 CONSTRUCTION PHASE
+### 🟢 CONSTRUCTION PHASE — Unit: `repository-settings`
 
-#### 予想される作業単位（Units Generationで詳細化）:
-| Unit | Functional Design | NFR Req | NFR Design | Infra Design | Code Gen |
-|---|---|---|---|---|---|
-| Unit 1: Sample App (Flask + Nginx) | EXECUTE | EXECUTE | EXECUTE | SKIP | EXECUTE |
-| Unit 2: Terraform EKS Infrastructure | SKIP | EXECUTE | EXECUTE | EXECUTE | EXECUTE |
-| Unit 3: Helm Charts | SKIP | EXECUTE | SKIP | SKIP | EXECUTE |
-| Unit 4: CI/CD (GitHub Actions) | SKIP | SKIP | SKIP | SKIP | EXECUTE |
-| Unit 5: Hands-on Documentation | EXECUTE | SKIP | SKIP | SKIP | EXECUTE |
-
-- [ ] Build and Test — **EXECUTE** (ALWAYS)
-  - **Rationale**: 全ユニット完成後のビルド・テスト手順書が必要
+- [x] Functional Design (SKIPPED — no business logic or data models)
+- [x] NFR Requirements (SKIPPED — no new performance/security NFRs)
+- [x] NFR Design (SKIPPED)
+- [x] Infrastructure Design (SKIPPED — no infrastructure changes)
+- [ ] Code Generation — **EXECUTE**
+  - **Rationale**: 11ファイル生成が必要（LICENSE、CONTRIBUTING.md、テンプレート群、ワークフロー等）
+- [ ] Build and Test — **EXECUTE**
+  - **Rationale**: YAML lint・ファイル存在確認・GitHub コミュニティチェック
 
 ### 🟡 OPERATIONS PHASE
-- [ ] Operations — **PLACEHOLDER**
+- [ ] Operations — PLACEHOLDER
+
+---
+
+## File Generation Plan (Code Generation 詳細)
+
+| # | ファイル | 内容 |
+|---|---|---|
+| 1 | `LICENSE` | MIT License 2026 HiromuSato-com |
+| 2 | `CONTRIBUTING.md` | PR/Issue ガイド（バイリンガル） |
+| 3 | `CODE_OF_CONDUCT.md` | Contributor Covenant v2.1（英語） |
+| 4 | `SECURITY.md` | セキュリティポリシー（英語） |
+| 5 | `.github/ISSUE_TEMPLATE/bug_report.md` | バグ報告テンプレート（バイリンガル） |
+| 6 | `.github/ISSUE_TEMPLATE/feature_request.md` | 機能要望テンプレート（バイリンガル） |
+| 7 | `.github/ISSUE_TEMPLATE/config.yml` | テンプレート選択設定 |
+| 8 | `.github/PULL_REQUEST_TEMPLATE.md` | PR テンプレート（バイリンガル） |
+| 9 | `.github/workflows/dependency-review.yml` | Dependency Review ワークフロー |
+| 10 | `aidlc-docs/repo-settings-guide.md` | Topics・ブランチ保護設定手順 |
+| 11 | `README.md` 更新 | MIT ライセンスバッジ追加 |
+
+**Total: 10 新規ファイル + 1 ファイル更新**
 
 ---
 
 ## Estimated Timeline
-
-| Stage | 推定時間 |
-|---|---|
-| Application Design | 1セッション |
-| Units Generation | 1セッション |
-| Code Generation x5 units | 3-4セッション |
-| Build and Test | 1セッション |
-| **Total** | **約6-7セッション** |
-
----
+- **Total Stages**: 2（Code Generation + Build and Test）
+- **Estimated Duration**: 1 セッション（30分程度）
 
 ## Success Criteria
-
-- **Primary Goal**: EKS + Helm ハンズオンLevel 1の完全なパブリックGitHubリポジトリ
-- **Key Deliverables**:
-  - Python Flask バックエンド + Nginx フロントエンド（Dockerコンテナ）
-  - Terraform EKSクラスター（VPC, EKS, IAM）
-  - Helmチャート（frontend, backend）
-  - GitHub Actions CI/CDワークフロー
-  - 9章構成のステップバイステップドキュメント
-  - クリーンアップ手順（コスト管理）
+- **Primary Goal**: GitHub Community Standards チェックリストをすべて満たす
+- **Key Deliverables**: 10 ファイル + README 更新
 - **Quality Gates**:
-  - サンプルアプリがEKS上で正常動作すること
-  - Helmデプロイが冪等であること（helm upgrade --install）
-  - ハンズオン手順書を初見でたどれること（再現性）
-  - ハンズオン終了後にAWSリソースが完全削除できること
+  - YAML ファイルが lint エラーなし
+  - `gh` CLI で Topics とブランチ保護が設定できる手順が正確
+  - GitHub コミュニティチェック（Insights → Community Standards）でグリーン
