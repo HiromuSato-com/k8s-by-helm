@@ -27,7 +27,224 @@
 
 ---
 
-## 0-3. バージョン確認コマンド
+## 0-3. インストール手順
+
+> ツールがすでにインストール済みの場合は「0-4. バージョン確認」に進んでください。
+
+### AWS CLI v2
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Amazon.AWSCLI -e --source winget
+```
+
+インストール後、ターミナルを再起動してください。
+
+</details>
+
+<details>
+<summary>macOS</summary>
+
+```bash
+brew install awscli
+```
+
+</details>
+
+<details>
+<summary>Linux (x86_64)</summary>
+
+```bash
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+```
+
+</details>
+
+---
+
+### Terraform
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Hashicorp.Terraform -e --source winget
+```
+
+インストール後、ターミナルを再起動してください。
+
+</details>
+
+<details>
+<summary>macOS / Linux（tfenv 推奨）</summary>
+
+```bash
+# tfenv でバージョン管理
+brew install tfenv        # macOS
+
+# Linux の場合は公式 tfenv を使用
+git clone --depth=1 https://github.com/tfutils/tfenv.git ~/.tfenv
+echo 'export PATH="$HOME/.tfenv/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+
+# バージョン指定インストール
+tfenv install 1.9.0
+tfenv use 1.9.0
+```
+
+</details>
+
+---
+
+### Docker Desktop
+
+Docker Desktop は GUI インストーラーでセットアップします。
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Docker.DockerDesktop -e --source winget
+```
+
+インストール後、Docker Desktop を起動し、WSL 2 バックエンドが有効になっていることを確認してください。
+
+> **WSL 2 の有効化（未設定の場合）**
+> ```powershell
+> wsl --install
+> ```
+> 実行後、PC を再起動してください。
+
+</details>
+
+<details>
+<summary>macOS</summary>
+
+```bash
+brew install --cask docker
+```
+
+インストール後、アプリケーションフォルダから Docker Desktop を起動してください。
+
+</details>
+
+<details>
+<summary>Linux</summary>
+
+Docker Engine（Desktop なし）をインストールします。
+
+```bash
+# Ubuntu / Debian
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+sudo usermod -aG docker $USER   # sudo なしで使えるようにする
+newgrp docker
+```
+
+</details>
+
+---
+
+### kubectl
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Kubernetes.kubectl -e --source winget
+```
+
+</details>
+
+<details>
+<summary>macOS</summary>
+
+```bash
+brew install kubectl
+```
+
+</details>
+
+<details>
+<summary>Linux (x86_64)</summary>
+
+```bash
+KUBE_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)
+curl -LO "https://dl.k8s.io/release/${KUBE_VERSION}/bin/linux/amd64/kubectl"
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+```
+
+</details>
+
+---
+
+### Helm
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Helm.Helm -e --source winget
+```
+
+</details>
+
+<details>
+<summary>macOS / Linux</summary>
+
+```bash
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+```
+
+</details>
+
+---
+
+### Git
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+インストール後、ターミナルを再起動してください。Git Bash も一緒にインストールされます。
+
+</details>
+
+<details>
+<summary>macOS</summary>
+
+```bash
+brew install git
+```
+
+</details>
+
+<details>
+<summary>Linux (Ubuntu / Debian)</summary>
+
+```bash
+sudo apt-get update && sudo apt-get install -y git
+```
+
+</details>
+
+---
+
+## 0-4. バージョン確認
 
 以下のコマンドを実行し、それぞれのツールが正常に動作していることを確認してください。
 
@@ -55,60 +272,6 @@ helm version
 # Git
 git --version
 # 期待例: git version 2.x.x
-```
-
----
-
-## 0-4. インストールガイド（未インストールの場合）
-
-### AWS CLI v2
-
-```bash
-# macOS
-brew install awscli
-
-# Linux
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-unzip awscliv2.zip && sudo ./aws/install
-
-# Windows
-# https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
-```
-
-### Terraform
-
-```bash
-# macOS / Linux (tfenv 推奨)
-brew install tfenv
-tfenv install 1.9.0
-tfenv use 1.9.0
-
-# Windows
-# https://developer.hashicorp.com/terraform/install
-```
-
-### kubectl
-
-```bash
-# macOS
-brew install kubectl
-
-# Linux
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-chmod +x kubectl && sudo mv kubectl /usr/local/bin/
-
-# Windows
-# https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/
-```
-
-### Helm
-
-```bash
-# macOS / Linux
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-
-# Windows
-# https://helm.sh/docs/intro/install/
 ```
 
 ---
